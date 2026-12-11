@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .wm-layer{
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            pointer-events: none;
+            background-repeat: repeat;
+            opacity: .14;
+        }
+    </style>
+</head>
+<body>
+    <script>
+         function makeWatermarkDataUrl({
+            line1 = '公司内部资料',
+            line2 = '仅供授权使用',
+            font = '14px Microsoft YaHei',
+            color = 'rgba(0,0,0,1)',
+            rotate = -32,          // 角度
+            tileWidth = 354,       // 水印块宽
+            tileHeight = 220,      // 水印块高
+            lineGap = 22           // 两行之间距离
+        } = {}) {
+            const dpr = window.devicePixelRatio || 1
+            const canvas = document.createElement('canvas')
+            canvas.width = Math.floor(tileWidth * dpr)
+            canvas.height = Math.floor(tileHeight * dpr)
+
+            const ctx = canvas.getContext('2d')
+            ctx.scale(dpr, dpr)
+
+            ctx.clearRect(0, 0, tileWidth, tileHeight)
+            // ctx.translate(tileWidth / 2, tileHeight / 2)
+            ctx.rotate((rotate * Math.PI) / 180)
+
+            ctx.font = font
+            ctx.fillStyle = color
+            // ctx.textAlign = 'center'
+            // ctx.textBaseline = 'middle'
+
+            ctx.fillText(line1, -20 - 40, 80)
+            ctx.fillText(line1, -136 - 40, 266)
+            ctx.fillText(line1, 240, 268)
+            // ctx.fillText(line2, 10, 11)
+            // ctx.fillText(line2, -10, 33)
+
+            return canvas.toDataURL('image/png')
+        }
+
+        function applyWatermark(options) {
+            document.getElementById('waterMark')?.remove()
+            const div = document.createElement('div')
+            div.setAttribute('id', 'waterMark')
+            div.setAttribute('class', 'wm-layer')
+            div.style.backgroundImage = `url("${makeWatermarkDataUrl(options)}")`
+            document.body.appendChild(div)
+        }
+
+        applyWatermark({
+            line1: '609121 显劲 2026-09-04 IP：192.168.1.100',
+            line2: '2026-08-28'
+        })
+
+        // window.addEventListener('resize', () => {
+        //     applyWatermark({
+        //         line1: '609121 显劲 2026-09-04 IP：192.168.1.100',
+        //         line2: '2026-08-28'
+        //     })
+        // })
+    </script>
+    
+</body>
+</html>

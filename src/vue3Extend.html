@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    </style>
+    <!-- 引入 Element Plus 样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+</head>
+<body>
+    <h3>这是一段介绍</h3>
+    <!-- 引入 Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- 引入 Element Plus -->
+    <script src="https://unpkg.com/element-plus"></script>
+
+    <script>
+        const { createApp, ref } = Vue
+
+        const message = {
+            template: `
+                <el-button @click="handleShowDialog()" size="small" type="primary">show dialog</el-button>
+                
+                <el-dialog title="提示" v-model="dialogVisible" width="30%" >
+                    <span>是否确认删除？</span>
+                    <span>{{count}}</span>
+                    <template #footer>
+                        <el-button type="danger" size="small" @click="dialogVisible = false">取消</el-button>
+                        <el-button type="primary" size="small" @click="dialogVisible = false">确定</el-button>
+                    </template>
+                </el-dialog>
+            `,
+            setup() {
+                const dialogVisible = ref(false)
+                const count = ref(0)
+
+                const handleShowDialog = (c) => {
+                    console.log('click btn')
+                    count.value = c || 0
+                    dialogVisible.value = true
+                }
+
+                return {
+                    dialogVisible,
+                    count,
+                    handleShowDialog
+                }
+            }
+        }
+
+        const app = createApp(message)
+        app.use(ElementPlus)
+        console.log(app,'app')
+
+        // 挂载到 body 上
+        const container = document.createElement('div')
+        document.body.appendChild(container)
+        const vm = app.mount(container)
+        console.log(vm,'vm')
+        vm.handleShowDialog(100)
+    </script>
+</body>
+</html>

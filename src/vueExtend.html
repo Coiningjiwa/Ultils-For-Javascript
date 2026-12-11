@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    </style>
+    <!-- 引入 Element UI 样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+</head>
+<body>
+    <h3>vueExtend</h3>
+    <script src="https://unpkg.com/vue@2/dist/vue.js"></script>
+    <!-- 引入 Element UI 组件库 -->
+    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+    <script>
+        const message = Vue.extend({
+            template: 
+                `<div>
+                    <el-button @click="handleShowDialog" size="mini" type="primary">show dialog</el-button>
+
+                    <el-dialog title="提示" :visible.sync="dialogVisible" width="30%">
+                        <span>是否确认删除？</span>
+                        <template slot="footer" class="dialog-footer">
+                            <el-button type="danger" size="mini" @click="dialogVisible = false">取消</el-button>
+                            <el-button type="primary" size="mini" @click="dialogVisible = false">确定</el-button>
+                        </template>
+                    </el-dialog>
+                </div>`,
+            data(){
+                return{
+                    dialogVisible: false
+                }
+            },
+            methods: {
+                handleShowDialog(){
+                    console.log('click btn')
+                    this.dialogVisible = true
+                }
+            }
+        })
+        const msg = new message().$mount()
+        console.log(msg,'mes')
+        document.body.appendChild(msg.$el)
+        msg.handleShowDialog()
+    </script>
+</body>
+</html>
